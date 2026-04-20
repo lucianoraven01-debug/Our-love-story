@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=La+Belle+Aurore&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Solar State (Light Mode) - Parchment Silk */
+    --background: 30 50% 99%;          /* #FFFDFB */
+    --foreground: 0 6% 16%;             /* #2D2A2A */
+    --card: 30 40% 98%;
+    --card-foreground: 0 6% 16%;
+    --popover: 30 50% 99%;
+    --popover-foreground: 0 6% 16%;
+    --primary: 2 47% 47%;               /* #B0413E Dried Rose */
+    --primary-foreground: 30 50% 99%;
+    --secondary: 20 45% 89%;
+    --secondary-foreground: 0 6% 16%;
+    --muted: 30 25% 94%;
+    --muted-foreground: 0 6% 35%;
+    --accent: 18 49% 70%;               /* #D8A48F Terracotta Blush */
+    --accent-foreground: 0 6% 16%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 30 50% 99%;
+    --border: 20 25% 88%;
+    --input: 20 25% 88%;
+    --ring: 2 47% 47%;
+    --radius: 0.5rem;
+
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --font-hand: 'La Belle Aurore', cursive;
+
+    --glow: 2 47% 47%;
+  }
+
+  .dark {
+    /* Lunar State (Dark Mode) - Deep Obsidian */
+    --background: 300 13% 3%;           /* #080708 */
+    --foreground: 0 0% 88%;             /* #E0E0E0 */
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 88%;
+    --popover: 300 13% 3%;
+    --popover-foreground: 0 0% 88%;
+    --primary: 355 76% 56%;             /* #E63946 Chamber Red */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 88%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 347 100% 85%;             /* #FFB3C1 Soft Petal */
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 355 76% 56%;
+
+    --glow: 355 76% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 1.2s cubic-bezier(0.4, 0, 0.2, 1), color 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-body { font-family: var(--font-body); }
+  .font-hand { font-family: var(--font-hand); }
+
+  .text-glow {
+    text-shadow: 0 0 40px hsl(var(--glow) / 0.4), 0 0 80px hsl(var(--glow) / 0.2);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 40px -8px hsl(var(--glow) / 0.5), 0 0 80px -20px hsl(var(--glow) / 0.3);
+  }
+
+  .breathe {
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  .heartbeat {
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 20% 20%, hsl(var(--accent) / 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, hsl(var(--primary) / 0.04) 0%, transparent 40%);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { font-variation-settings: "wght" 400; opacity: 0.95; }
+  50% { font-variation-settings: "wght" 500; opacity: 1; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-10vh) translateX(30px) scale(1); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
